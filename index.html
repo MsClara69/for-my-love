@@ -6,81 +6,95 @@
 <title>For My Love 💕</title>
 
 <style>
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Segoe UI', sans-serif;
-        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        overflow: hidden;
-        color: white;
-    }
+/* Reset & base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    /* NEW PASTEL GRADIENT */
+    background: linear-gradient(135deg, #f9c6d3, #e0b0ff, #ffd6f6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
 
-    .container {
-        background: rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(10px);
-        padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-        max-width: 500px;
-        animation: fadeIn 2s ease-in-out;
-    }
+/* Card container */
+.container {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    padding: 35px 25px;
+    border-radius: 35px;
+    box-shadow: 0 10px 30px rgba(255,192,203,0.3);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+}
 
-    h1 {
-        font-size: 2em;
-        margin-bottom: 20px;
-    }
+/* Header */
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.6);
+}
 
-    p {
-        font-size: 1.2em;
-        min-height: 60px;
-        transition: opacity 0.5s ease;
-    }
+/* Message paragraph */
+#message {
+    font-size: 1.2rem;
+    min-height: 70px;
+    margin: 15px 0;
+    transition: opacity 0.4s ease;
+}
 
-    button {
-        margin-top: 20px;
-        padding: 12px 25px;
-        font-size: 1em;
-        border: none;
-        border-radius: 30px;
-        background: white;
-        color: #ff6f91;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+/* Buttons */
+button {
+    margin: 10px 5px 0 5px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    /* NEW COLOR */
+    background: #ff8ce0;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255,140,224,0.4);
+    transition: 0.3s;
+}
+button:hover {
+    background: #ffa1ec;
+    transform: scale(1.05);
+}
 
-    button:hover {
-        background: #ff6f91;
-        color: white;
-    }
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
 
-    /* Floating hearts */
-    .heart {
-        position: absolute;
-        bottom: -20px;
-        font-size: 20px;
-        animation: floatUp 6s linear infinite;
-    }
-
-    @keyframes floatUp {
-        0% {
-            transform: translateY(0);
-            opacity: 1;
-        }
-        100% {
-            transform: translateY(-110vh);
-            opacity: 0;
-        }
-    }
+/* Responsive text & buttons for small screens */
+@media (max-width: 400px) {
+    h1 { font-size: 1.5rem; }
+    #message { font-size: 1rem; }
+    button { font-size: 0.95rem; padding: 10px 20px; }
+}
 </style>
 </head>
 
@@ -88,11 +102,12 @@
 
 <div class="container">
     <h1>Hi My Dearest Maldita ❤️</h1>
-    <p id="message">Click the button below 💌</p>
+    <p id="message">Tap the button below 💌</p>
     <button onclick="newMessage()">Show Me Love 💕</button>
 </div>
 
 <script>
+// Messages array
 const messages = [
     "You are my favorite hello and my hardest goodbye 💕",
     "I still get butterflies every time I think about you 🦋",
@@ -197,11 +212,11 @@ const messages = [
     "I choose you. Like Pokémon.",
 ];
 
+// Show random message
 function newMessage() {
     const randomIndex = Math.floor(Math.random() * messages.length);
     const messageElement = document.getElementById("message");
     messageElement.style.opacity = 0;
-
     setTimeout(() => {
         messageElement.innerText = messages[randomIndex];
         messageElement.style.opacity = 1;
@@ -216,10 +231,7 @@ function createHeart() {
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
     document.body.appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 6000);
+    setTimeout(() => heart.remove(), 6000);
 }
 
 setInterval(createHeart, 500);
